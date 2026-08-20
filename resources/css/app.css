@@ -1,0 +1,155 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/forms";
+@plugin "@tailwindcss/typography";
+
+/* ── Accessibility: Font size variable ── */
+:root {
+    --font-scale: 1;
+}
+
+body {
+    font-size: calc(1rem * var(--font-scale));
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* ── Human-feel visual system: soft civic palette + subtle texture ── */
+[x-cloak] {
+    display: none !important;
+}
+
+.ppid-page-bg {
+    background:
+        radial-gradient(circle at 12% 8%, rgba(245, 158, 11, 0.12), transparent 28rem),
+        radial-gradient(circle at 88% 18%, rgba(37, 99, 235, 0.12), transparent 30rem),
+        linear-gradient(180deg, #f8fafc 0%, #eef6ff 42%, #f8fafc 100%);
+}
+
+.ppid-pattern {
+    position: relative;
+    overflow: hidden;
+}
+
+.ppid-pattern::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.12;
+    background-image:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.35) 25%, transparent 25%),
+        linear-gradient(225deg, rgba(255, 255, 255, 0.35) 25%, transparent 25%),
+        linear-gradient(45deg, rgba(255, 255, 255, 0.18) 25%, transparent 25%),
+        linear-gradient(315deg, rgba(255, 255, 255, 0.18) 25%, transparent 25%);
+    background-position: 18px 0, 18px 0, 0 0, 0 0;
+    background-size: 36px 36px;
+}
+
+.ppid-card {
+    border: 1px solid rgba(226, 232, 240, 0.9);
+    background: rgba(255, 255, 255, 0.88);
+    box-shadow: 0 22px 60px rgba(15, 23, 42, 0.08);
+    backdrop-filter: blur(14px);
+}
+
+.ppid-card-hover {
+    transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+
+.ppid-card-hover:hover {
+    transform: translateY(-4px);
+    border-color: rgba(59, 130, 246, 0.28);
+    box-shadow: 0 26px 70px rgba(15, 23, 42, 0.13);
+}
+
+.ppid-nav-link {
+    border-radius: 9999px;
+    color: rgba(255, 255, 255, 0.86);
+    transition: background 160ms ease, color 160ms ease, transform 160ms ease;
+}
+
+.ppid-nav-link:hover {
+    transform: translateY(-1px);
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+}
+
+.ppid-section-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    border: 1px solid rgba(37, 99, 235, 0.18);
+    background: rgba(239, 246, 255, 0.85);
+    padding: 0.375rem 0.75rem;
+    color: #1d4ed8;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.ppid-btn-primary {
+    border-radius: 9999px;
+    background: linear-gradient(135deg, #f59e0b 0%, #f97316 100%);
+    color: #111827;
+    font-weight: 800;
+    box-shadow: 0 18px 42px rgba(245, 158, 11, 0.30);
+    transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.ppid-btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 24px 54px rgba(245, 158, 11, 0.38);
+}
+
+.ppid-btn-secondary {
+    border-radius: 9999px;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    background: rgba(255, 255, 255, 0.10);
+    color: #fff;
+    font-weight: 750;
+    backdrop-filter: blur(10px);
+    transition: background 160ms ease, transform 160ms ease;
+}
+
+.ppid-btn-secondary:hover {
+    transform: translateY(-2px);
+    background: rgba(255, 255, 255, 0.18);
+}
+
+.ppid-table-row {
+    transition: background-color 140ms ease;
+}
+
+.ppid-table-row:hover {
+    background: #f8fafc;
+}
+
+/* ── High contrast mode ── */
+body.high-contrast {
+    --tw-bg-opacity: 1;
+    background-color: #000 !important;
+    color: #fff !important;
+}
+
+body.high-contrast a {
+    color: #ffff00 !important;
+}
+
+body.high-contrast .bg-white,
+body.high-contrast .bg-gray-50,
+body.high-contrast .bg-gray-100 {
+    background-color: #1a1a1a !important;
+    color: #fff !important;
+}
+
+body.high-contrast .text-gray-600,
+body.high-contrast .text-gray-500,
+body.high-contrast .text-gray-700 {
+    color: #e0e0e0 !important;
+}
+
+body.high-contrast .border-gray-200,
+body.high-contrast .border-gray-300 {
+    border-color: #666 !important;
+}
