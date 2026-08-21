@@ -32,6 +32,8 @@ Route::get('/dip/{id}', [PublicController::class, 'dipShow'])->name('dip.show');
 Route::get('/dip/{id}/download', [PublicController::class, 'dipDownload'])->name('dip.download');
 Route::get('/alur-layanan', [PublicController::class, 'alurLayanan'])->name('alur-layanan');
 Route::get('/kontak', [PublicController::class, 'kontak'])->name('kontak');
+Route::get('/skm', [PublicController::class, 'skm'])->name('skm');
+Route::post('/skm', [PublicController::class, 'submitSkm'])->middleware('throttle:skm')->name('skm.store');
 
 // Tracking
 Route::get('/tracking', [TrackingController::class, 'index'])->name('tracking');

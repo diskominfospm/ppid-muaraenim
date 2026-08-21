@@ -86,6 +86,8 @@
                         class="ppid-nav-link px-3.5 py-2 text-sm font-semibold {{ request()->routeIs('profil') && request()->route('slug') === 'regulasi' ? 'bg-white/16 text-white' : '' }}">Regulasi</a>
                     <a href="{{ route('tracking') }}"
                         class="ppid-nav-link px-3.5 py-2 text-sm font-semibold {{ request()->routeIs('tracking') ? 'bg-white/16 text-white' : '' }}">Tracking</a>
+                    <a href="{{ route('skm') }}"
+                        class="ppid-nav-link px-3.5 py-2 text-sm font-semibold {{ request()->routeIs('skm') ? 'bg-white/16 text-white' : '' }}">SKM</a>
                     <a href="{{ route('kontak') }}"
                         class="ppid-nav-link px-3.5 py-2 text-sm font-semibold {{ request()->routeIs('kontak') ? 'bg-white/16 text-white' : '' }}">Kontak</a>
 
@@ -137,6 +139,8 @@
                     class="block rounded-xl px-3 py-2 text-sm hover:bg-white/10">Regulasi</a>
                 <a href="{{ route('tracking') }}"
                     class="block rounded-xl px-3 py-2 text-sm hover:bg-white/10">Tracking</a>
+                <a href="{{ route('skm') }}"
+                    class="block rounded-xl px-3 py-2 text-sm hover:bg-white/10">SKM</a>
                 <a href="{{ route('kontak') }}" class="block rounded-xl px-3 py-2 text-sm hover:bg-white/10">Kontak</a>
                 @guest
                 <a href="{{ route('login') }}"
@@ -189,6 +193,7 @@
                         <li><a href="{{ route('profil', 'regulasi') }}" class="hover:text-white transition">Regulasi</a>
                         </li>
                         <li><a href="{{ route('profil', 'sop') }}" class="hover:text-white transition">SOP</a></li>
+                        <li><a href="{{ route('skm') }}" class="hover:text-white transition">SKM</a></li>
                         <li><a href="{{ route('profil', 'maklumat') }}" class="hover:text-white transition">Maklumat</a>
                         </li>
                     </ul>

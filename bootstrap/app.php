@@ -48,5 +48,9 @@ return Application::configure(basePath: dirname(__DIR__))
         RateLimiter::for('tracking', function (Request $request) {
             return Limit::perMinute(20)->by($request->ip());
         });
+
+        RateLimiter::for('skm', function (Request $request) {
+            return Limit::perMinute(5)->by($request->ip());
+        });
     })
     ->create();
