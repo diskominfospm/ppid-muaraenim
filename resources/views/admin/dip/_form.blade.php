@@ -7,8 +7,14 @@
     </div>
     <div class="md:col-span-2">
         <label class="block text-sm font-medium text-gray-700 mb-1">Ringkasan *</label>
-        <textarea name="ringkasan" rows="3" required
-            class="w-full rounded-lg border-gray-300 text-sm">{{ old('ringkasan', $dip->ringkasan ?? '') }}</textarea>
+        <p class="text-xs text-gray-500 mb-2">Gunakan toolbar untuk memformat teks. Klik tombol
+            <strong>Gambar / File</strong> pada toolbar untuk menyisipkan gambar (maks. 20 MB per file).
+            Maksimal <strong>10.000 karakter</strong> HTML.</p>
+        {{-- Hidden input menampung HTML; Trix membaca & menulis ke sini --}}
+        <input id="dip-ringkasan" type="hidden" name="ringkasan"
+            value="{{ old('ringkasan', $dip->ringkasan ?? '') }}">
+        <trix-editor id="dip-ringkasan-editor" input="dip-ringkasan"
+            class="trix-content w-full min-h-40 rounded-lg border border-gray-300 bg-white text-sm"></trix-editor>
         @error('ringkasan') <p class="mt-1 text-sm text-red-600">{{ $message }}</p> @enderror
     </div>
     <div>

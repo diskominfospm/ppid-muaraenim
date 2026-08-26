@@ -51,7 +51,7 @@
                 <div class="flex-1">
                     <a href="{{ route('dip.show', $dip->id) }}"
                         class="text-lg font-semibold text-blue-700 hover:underline">{{ $dip->judul }}</a>
-                    <p class="text-sm text-gray-600 mt-1 line-clamp-2">{{ $dip->ringkasan }}</p>
+                    <p class="text-sm text-gray-600 mt-1 line-clamp-2">{{ Str::limit(strip_tags($dip->ringkasan), 150) }}</p>
                     <div class="flex flex-wrap gap-2 mt-2">
                         <span
                             class="text-xs bg-blue-100 text-blue-700 px-2 py-0.5 rounded-full">{{ ucfirst(str_replace('_', ' ', $dip->kategori)) }}</span>

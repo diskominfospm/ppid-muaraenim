@@ -37,7 +37,7 @@ class DipController extends Controller
     {
         $data = $request->validate([
             'judul' => 'required|string|max:255',
-            'ringkasan' => 'required|string',
+            'ringkasan' => 'required|string|max:10000',
             'kategori' => 'required|in:berkala,serta_merta,setiap_saat,dikecualikan',
             'opd_id' => 'required|exists:opds,id',
             'url_eksternal' => 'nullable|url|max:500',
@@ -45,6 +45,9 @@ class DipController extends Controller
             'is_published' => 'boolean',
             'file_dip' => 'nullable|file|max:20480|mimetypes:application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
         ]);
+
+        // Sanitasi HTML untuk mencegah XSS pada rich text ringkasan
+        $data['ringkasan'] = clean($data['ringkasan']);
 
         if ($request->hasFile('file_dip')) {
             $file = $request->file('file_dip');
@@ -74,7 +77,7 @@ class DipController extends Controller
 
         $data = $request->validate([
             'judul' => 'required|string|max:255',
-            'ringkasan' => 'required|string',
+            'ringkasan' => 'required|string|max:10000',
             'kategori' => 'required|in:berkala,serta_merta,setiap_saat,dikecualikan',
             'opd_id' => 'required|exists:opds,id',
             'url_eksternal' => 'nullable|url|max:500',
@@ -82,6 +85,9 @@ class DipController extends Controller
             'is_published' => 'boolean',
             'file_dip' => 'nullable|file|max:20480|mimetypes:application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
         ]);
+
+        // Sanitasi HTML untuk mencegah XSS pada rich text ringkasan
+        $data['ringkasan'] = clean($data['ringkasan']);
 
         if ($request->hasFile('file_dip')) {
             $file = $request->file('file_dip');

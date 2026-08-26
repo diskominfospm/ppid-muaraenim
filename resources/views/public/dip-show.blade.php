@@ -17,8 +17,8 @@
             <span class="text-sm text-gray-400">{{ number_format($dip->jumlah_diakses) }}x diakses</span>
         </div>
 
-        <div class="prose prose-blue max-w-none mb-6">
-            <p>{{ $dip->ringkasan }}</p>
+        <div class="trix-content prose max-w-none text-slate-700 leading-relaxed mb-6">
+            {!! clean($dip->ringkasan) !!}
         </div>
 
         <div class="flex gap-3">
