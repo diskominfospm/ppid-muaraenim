@@ -205,7 +205,48 @@
                     <p class="text-sm mt-1">Email: ppid@muaraenimkab.go.id</p>
                 </div>
             </div>
-            <div class="border-t border-white/10 mt-8 pt-5 text-center text-xs text-slate-500">
+
+            {{-- Visitor Statistics Widget --}}
+            <div class="mt-8 pt-6 border-t border-white/10">
+                <div class="flex items-center justify-between mb-4">
+                    <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-400 flex items-center gap-2">
+                        <span class="relative flex h-2.5 w-2.5">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+                        </span>
+                        Statistik Pengunjung
+                    </h4>
+                    <span class="text-[11px] text-slate-500">Pengunjung</span>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                    <div class="bg-white/5 backdrop-blur-md rounded-xl p-3 border border-white/10 flex items-center gap-3 hover:border-white/20 transition">
+                        <div>
+                            <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-emerald-500/20 text-emerald-400 font-bold text-xs">Hari Ini</div>
+                            <div class="text-base font-bold text-white">{{ number_format($visitorStats['today'] ?? 0) }}</div>
+                        </div>
+                    </div>
+                    <div class="bg-white/5 backdrop-blur-md rounded-xl p-3 border border-white/10 flex items-center gap-3 hover:border-white/20 transition">
+                        <div>
+                            <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-blue-500/20 text-blue-400 font-bold text-xs">Bulan Ini</div>
+                            <div class="text-base font-bold text-white">{{ number_format($visitorStats['month'] ?? 0) }}</div>
+                        </div>
+                    </div>
+                    <div class="bg-white/5 backdrop-blur-md rounded-xl p-3 border border-white/10 flex items-center gap-3 hover:border-white/20 transition">
+                        <div>
+                            <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-purple-500/20 text-purple-400 font-bold text-xs">Tahun Ini</div>
+                            <div class="text-base font-bold text-white">{{ number_format($visitorStats['year'] ?? 0) }}</div>
+                        </div>
+                    </div>
+                    <div class="bg-white/5 backdrop-blur-md rounded-xl p-3 border border-white/10 flex items-center gap-3 hover:border-white/20 transition">
+                        <div>
+                            <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-amber-500/20 text-amber-400 font-bold text-xs">Total</div>
+                            <div class="text-base font-bold text-white">{{ number_format($visitorStats['total'] ?? 0) }}</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-white/10 mt-6 pt-5 text-center text-xs text-slate-500">
                 &copy; {{ date('Y') }} PPID Kabupaten Muara Enim. Hak cipta dilindungi.
             </div>
         </div>
